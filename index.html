@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="80–90 萬級距購車分析：車廠把錢花在哪？台灣 7 款熱門車完整比較，給家人一起看。">
+  <title>80–90 萬級距購車分析：車廠把錢花在哪？</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232F6B4F'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='white'>車</text></svg>">
+  <style>
+    :root {
+      --paper: #FAF9F6;
+      --ink: #2A2622;
+      --muted: #5A534C;
+      --line: #E2D9CC;
+      --card: #FFFFFF;
+      --shadow: 0 8px 24px rgba(62, 48, 32, 0.06);
+      --value: #1F6B45;
+      --value-bg: #E8F4EC;
+      --cost: #9A3F2A;
+      --cost-bg: #F8EBE6;
+      --camp1: #2F6B4F;
+      --camp1-bg: #E7F1EB;
+      --camp2: #A15C1A;
+      --camp2-bg: #F8EEDD;
+      --camp3: #3F5C78;
+      --camp3-bg: #E7EEF4;
+      --focus: #1F4E79;
+      --radius: 16px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", "WenQuanYi Micro Hei", sans-serif;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    a { color: #1F4E79; }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: #fff;
+      padding: 8px 12px;
+    }
+    .skip:focus { left: 8px; z-index: 20; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header.hero {
+      padding: 36px 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+    }
+    .lede {
+      margin: 0;
+      max-width: 46rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 0;
+    }
+    nav.toc a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    main { padding: 28px 0 64px; }
+    section { margin: 0 0 40px; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      line-height: 1.35;
+    }
+    h3 { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.4; }
+    p { margin: 0 0 12px; }
+
+    .intro-card, .panel, .camp, .filter-box, .source-box {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .intro-card, .panel, .filter-box, .source-box { padding: 20px 18px; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 0;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .tag-official { background: #EEF3F8; color: #2C4A66; border: 1px solid #C9D7E4; }
+    .tag-review { background: #F6EFE4; color: #7A4E1D; border: 1px solid #E4D2B8; }
+    .tag-value { background: var(--value-bg); color: var(--value); border: 1px solid #B7D8C4; }
+    .tag-cost { background: var(--cost-bg); color: var(--cost); border: 1px solid #E4C2B6; }
+    .tag-camp1 { background: var(--camp1-bg); color: var(--camp1); border: 1px solid #B7D0C2; }
+    .tag-camp2 { background: var(--camp2-bg); color: var(--camp2); border: 1px solid #E2C59A; }
+    .tag-camp3 { background: var(--camp3-bg); color: var(--camp3); border: 1px solid #B9C9D8; }
+
+    .filter-box { margin-bottom: 18px; }
+    .filter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .filter-head p { margin: 0; color: var(--muted); }
+    .reset-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .checks { display: grid; gap: 10px; }
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      min-height: 52px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: #FFFcf7;
+      cursor: pointer;
+    }
+    .check input {
+      width: 22px;
+      height: 22px;
+      margin-top: 4px;
+      flex: 0 0 auto;
+      accent-color: #2F6B4F;
+    }
+    .check strong { display: block; }
+    .check span { color: var(--muted); font-size: 0.95rem; }
+
+    .result-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F3EFE7;
+      border: 1px solid var(--line);
+    }
+    .result-bar strong { display: block; margin-bottom: 6px; }
+    .match-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .match-list li {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+    .empty-note { margin: 0; color: var(--cost); font-weight: 700; }
+
+    .table-wrap {
+      display: none;
+      overflow-x: auto;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+    }
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #F3EFE7;
+      font-size: 0.95rem;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.car-name { font-weight: 700; min-width: 11rem; }
+    td.col-value { background: #F4FAF6; }
+    td.col-cost { background: #FBF6F3; }
+    td ul { margin: 0; padding-left: 1.15rem; }
+    td li { margin: 0 0 8px; }
+    td li:last-child { margin-bottom: 0; }
+    .price { display: block; margin-top: 4px; color: var(--muted); font-weight: 500; font-size: 0.92rem; }
+
+    .cards { display: grid; gap: 14px; }
+    .car-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      border-left-width: 6px;
+    }
+    .car-card.camp1 { border-left-color: var(--camp1); }
+    .car-card.camp2 { border-left-color: var(--camp2); }
+    .car-card.camp3 { border-left-color: var(--camp3); }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .block {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+    }
+    .block.value { background: var(--value-bg); }
+    .block.cost { background: var(--cost-bg); }
+    .block h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .block.value h4 { color: var(--value); }
+    .block.cost h4 { color: var(--cost); }
+    .block ul { margin: 0; padding-left: 1.2rem; }
+    .block li { margin: 0 0 6px; }
+    .block li:last-child { margin-bottom: 0; }
+
+    .is-dimmed {
+      opacity: 0.72;
+    }
+    .is-match {
+      box-shadow: 0 0 0 2px #2F6B4F, var(--shadow);
+    }
+    tr.is-match td.car-name { box-shadow: inset 5px 0 0 #2F6B4F; }
+    tr.is-dimmed td { background: #F4F1EB; }
+    .exclude-flag {
+      display: inline-block;
+      margin: 6px 0 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F3E4DC;
+      color: #8A3B28;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .camps { display: grid; gap: 14px; }
+    .camp { padding: 18px; }
+    .camp.camp1 { border-top: 6px solid var(--camp1); }
+    .camp.camp2 { border-top: 6px solid var(--camp2); }
+    .camp.camp3 { border-top: 6px solid var(--camp3); }
+    .camp ul { margin: 8px 0 0; padding-left: 1.2rem; }
+
+    details.source-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .source-box ol { margin: 12px 0 0; padding-left: 1.3rem; }
+    .source-box li { margin: 0 0 8px; }
+    .source-box a { overflow-wrap: anywhere; word-break: break-word; }
+    .note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 0 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 900px) {
+      .wrap { width: min(var(--max), calc(100% - 48px)); }
+      .intro-card, .panel, .filter-box, .source-box { padding: 24px; }
+      .table-wrap { display: block; }
+      .cards { display: none; }
+      .camps { grid-template-columns: 1fr; }
+      .checks { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 899px) {
+      body { font-size: 17px; }
+      .table-wrap { display: none; }
+      .cards { display: grid; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .filter-box, nav.toc, .reset-btn { display: none; }
+      .table-wrap { display: block; }
+      .cards { display: none; }
+      .is-dimmed { opacity: 1; filter: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">台灣家庭購車筆記 · 2026 年 12 月</p>
+      <h1>80–90 萬級距購車分析：車廠把錢花在哪？</h1>
+      <p class="lede">這份整理寫給家人一起看。字比較大、重點分開講，手機也能慢慢讀。沒有一台車是滿分，先看各家把預算花在哪裡，再一起決定能不能接受那些代價。</p>
+      <nav class="toc" aria-label="頁面段落">
+        <a href="#intro">導言</a>
+        <a href="#compare">7 款比較</a>
+        <a href="#camps">三大陣營</a>
+        <a href="#filter">快速篩選</a>
+        <a href="#sources">資料來源</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">導言</h2>
+      <div class="intro-card">
+        <p>在 80–90 萬元的固定成本上限內，沒有任何一台車能做到「又安靜、又穩、又大、又省油、又好養、又保值」。各家車廠只是把預算分配在不同的地方，以下將討論過的 7 款車完整攤開比較。</p>
+        <p>閱讀時請把兩件事分開看：<strong>官方數據</strong>是原廠或主管機關公布的數字；<strong>口碑／試駕觀察</strong>是試駕媒體與車主實際開過後的感受。兩者都重要，但不能混在一起當成同一種證據。</p>
+        <p>若想先縮小範圍，可直接跳到 <a href="#filter">快速篩選器</a>。勾選後，比較表與卡片會立刻標出還符合的車。</p>
+        <div class="legend" aria-label="圖例">
+          <span class="tag tag-official">官方數據</span>
+          <span class="tag tag-review">口碑／試駕觀察</span>
+          <span class="tag tag-value">價值：買到什麼</span>
+          <span class="tag tag-cost">代價：吞下什麼</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">一、7 款車「價值 vs. 代價」完整比較</h2>
+      <p>桌機請看比較表；手機請看下方卡片。每一列都分成「買到什麼」與「吞下什麼」。</p>
+
+      <div class="table-wrap" role="region" aria-label="七款車比較表" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">車款</th>
+              <th scope="col">陣營</th>
+              <th scope="col">價值（買到什麼）</th>
+              <th scope="col">代價（吞下什麼）</th>
+            </tr>
+          </thead>
+          <tbody id="compare-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="cards" id="compare-cards"></div>
+    </section>
+
+    <section id="camps" aria-labelledby="camps-title">
+      <h2 id="camps-title">二、一眼看穿這 7 台車的「三大陣營」</h2>
+      <div class="camps">
+        <article class="camp camp1">
+          <span class="tag tag-camp1">陣營一</span>
+          <h3>把錢押在 10 年省心、好養與殘值</h3>
+          <p>CC 汽油／CC 油電／Altis 油電。忍受較陽春的隔音、內裝或車身晃動，換取最低的長期風險與最高二手殘值。</p>
+          <ul>
+            <li>Toyota Corolla Cross 汽油版</li>
+            <li>Toyota Corolla Cross Hybrid</li>
+            <li>Toyota Corolla Altis Hybrid</li>
+          </ul>
+        </article>
+        <article class="camp camp2">
+          <span class="tag tag-camp2">陣營二</span>
+          <h3>把錢押在當下坐起來舒服、配備給滿、好開</h3>
+          <p>Sentra 盛楓版／HR-V e:HEV。各自在動力表現、行李廂空間大小或長期二手殘值上做取捨。</p>
+          <ul>
+            <li>Nissan Sentra 盛楓版</li>
+            <li>Honda HR-V e:HEV</li>
+          </ul>
+        </article>
+        <article class="camp camp3">
+          <span class="tag tag-camp3">陣營三</span>
+          <h3>把錢押在傳統機械結構（6AT）、隔音或獨立懸吊</h3>
+          <p>Mufasa／Mazda 3 &amp; CX-30。直接吞下 2.0L 較高稅金、較高油耗或較小空間與較低殘值。</p>
+          <ul>
+            <li>Hyundai Mufasa</li>
+            <li>Mazda 3 / CX-30</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="filter" aria-labelledby="filter-title">
+      <h2 id="filter-title">三、互動式快速篩選器（給家人一起點選）</h2>
+      <div class="filter-box">
+        <div class="filter-head">
+          <p>三個條件可以複選。勾選後會立刻更新符合條件的車款清單，並同步高亮或淡化比較表與卡片。想從頭看全部，按「一鍵重置」即可。</p>
+          <button type="button" class="reset-btn" id="reset-filters">一鍵重置</button>
+        </div>
+        <div class="checks">
+          <label class="check">
+            <input type="checkbox" id="filter-tax" data-filter="tax">
+            <span>
+              <strong>1. 絕對不要 2.0L 稅金</strong>
+              排除 Hyundai Mufasa、Mazda 3 / CX-30。2.0L 自用小客車一年稅金 17,410 元，比 1.8L 以下每年多 5,490 元。
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="filter-access" data-filter="access">
+            <span>
+              <strong>2. 絕對要長輩好上下車、載物開口大</strong>
+              排除四門房車 Nissan Sentra、Toyota Corolla Altis Hybrid。
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="filter-sway" data-filter="sway">
+            <span>
+              <strong>3. 絕對不能忍受高重心休旅晃動或暈車</strong>
+              避開一般版 Corolla Cross 汽油／Corolla Cross 油電。
+            </span>
+          </label>
+        </div>
+        <div class="result-bar" id="result-bar" aria-live="polite">
+          <strong id="result-title">目前 7 款都還在名單上</strong>
+          <ul class="match-list" id="match-list"></ul>
+          <p class="empty-note" id="empty-note" hidden>這三個條件同時成立時，這 7 款裡沒有車能全部滿足。可以先放寬其中一項，再一起討論。</p>
+        </div>
+        <p class="note"><a href="#compare">回到比較表與卡片</a></p>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">四、查核資料來源</h2>
+      <details class="source-box" open>
+        <summary>展開／收合來源清單</summary>
+        <ol>
+          <li>U-CAR Corolla Cross 規格：<a href="https://news.u-car.com.tw/Toyota/Corolla%20Cross/7183/spec" rel="noopener noreferrer">https://news.u-car.com.tw/Toyota/Corolla%20Cross/7183/spec</a></li>
+          <li>U-CAR HR-V e:HEV vs CC 油電油耗實測：<a href="https://news.u-car.com.tw/collection/article/6343" rel="noopener noreferrer">https://news.u-car.com.tw/collection/article/6343</a></li>
+          <li>U-CAR Sentra TNCAP 五星（成人 93%）：<a href="https://news.u-car.com.tw/article/84918" rel="noopener noreferrer">https://news.u-car.com.tw/article/84918</a></li>
+          <li>Nissan 68 無限里程延保條款：<a href="https://new.nissan.com.tw/nissan/owners/services/68" rel="noopener noreferrer">https://new.nissan.com.tw/nissan/owners/services/68</a></li>
+          <li>台灣牌照稅與燃料費對照：<a href="https://figure.tw/vehicle-tax/" rel="noopener noreferrer">https://figure.tw/vehicle-tax/</a></li>
+        </ol>
+        <p class="note">售價與官方油耗以 2026 年 12 月可查到的原廠／公開規格為準。實際配備、優惠與保固條件仍以交車當下的原廠公告為準。口碑與試駕觀察會因路況、輪胎與個人感受而不同。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>這是一份家庭討論用的靜態整理，方便在 GitHub Pages 直接開啟。沒有追蹤碼，也不需要安裝任何程式。</p>
+  </footer>
+
+  <script>
+    (function () {
+      var cars = [
+        {
+          id: "cc-gas",
+          name: "Toyota Corolla Cross 汽油版",
+          price: "豪華 80.9 萬／豪華(選) 83.9 萬／The 60th 88.9 萬",
+          camp: "camp1",
+          campLabel: "10 年省心",
+          tax20: false,
+          sedan: false,
+          sway: true,
+          values: [
+            { kind: "review", text: "驗證十餘年的純粹機械可靠度（2ZR-FE 引擎）。" },
+            { kind: "review", text: "休旅車空間、好上下車與高保值率。" },
+            { kind: "official", text: "全台最密集 230+ 原廠服務與保修據點。" },
+            { kind: "official", text: "The 60th 升級 12.3 吋數位儀表、18 吋鋁圈、外觀套件、LED 光條尾燈與皮質排檔桿頭。" }
+          ],
+          costs: [
+            { kind: "official", text: "油耗平庸：豪華平均 14.3 km/L、The 60th 平均 14.2 km/L。" },
+            { kind: "review", text: "隔音陽春、避震偏軟易晃。" },
+            { kind: "review", text: "內裝塑膠感重、動力溫吞。" },
+            { kind: "official", text: "The 60th 使用 18 吋 225/50 R18，胎壁較薄，換胎成本與彈跳感都會增加。" }
+          ]
+        },
+        {
+          id: "cc-hybrid",
+          name: "Toyota Corolla Cross Hybrid",
+          price: "油電豪華 84.9 萬／油電豪華(選) 87.9 萬",
+          camp: "camp1",
+          campLabel: "10 年省心",
+          tax20: false,
+          sedan: false,
+          sway: true,
+          values: [
+            { kind: "official", text: "省油效率：平均 23.5 km/L、市區 32.02 km/L；小改款換搭鋰電池。" },
+            { kind: "review", text: "市區純電靜謐順暢。" },
+            { kind: "official", text: "行星齒輪 E-CVT，沒有傳統鋼帶磨損。" },
+            { kind: "review", text: "同樣具備休旅實用性、高保值與 230+ 後勤網。" }
+          ],
+          costs: [
+            { kind: "review", text: "一樣隔音偏弱、高速吵；一般版避震偏軟易晃。" },
+            { kind: "review", text: "引擎切換介入聲較明顯。" },
+            { kind: "official", text: "基本保固 4 年／12 萬公里、大電池保固 8 年／16 萬公里。" },
+            { kind: "review", text: "過保後有油電繼電器（車主回報）與大電池等潛在維修項。" }
+          ]
+        },
+        {
+          id: "sentra",
+          name: "Nissan Sentra 盛楓版",
+          price: "1.6 自然進氣，83.9 萬",
+          camp: "camp2",
+          campLabel: "當下好坐",
+          tax20: false,
+          sedan: true,
+          sway: false,
+          values: [
+            { kind: "review", text: "座椅舒適度與越級內裝質感。" },
+            { kind: "official", text: "83.9 萬給滿 360 環景（AVM）、ProPILOT、PFCW 超視距預警。" },
+            { kind: "official", text: "官方平均油耗 17.7 km/L。" },
+            { kind: "review", text: "房車低重心較穩。" },
+            { kind: "official", text: "TNCAP 五星、成人保護 93%。" }
+          ],
+          costs: [
+            { kind: "review", text: "1.6L 動力佛系，高速再加速與爬坡較溫和。" },
+            { kind: "review", text: "底盤輪胎滾動噪音仍偏明顯。" },
+            { kind: "review", text: "低車身上下車較費力。" },
+            { kind: "review", text: "10 年二手折舊表現較弱（市場觀察）。" },
+            { kind: "official", text: "68 無限里程延保須綁定每 6 個月或 1 萬公里回原廠保養，並投保指定產險。" }
+          ]
+        },
+        {
+          id: "altis",
+          name: "Toyota Corolla Altis Hybrid",
+          price: "1.8 油電，豪華 85.5 萬／尊爵 88.5 萬",
+          camp: "camp1",
+          campLabel: "10 年省心",
+          tax20: false,
+          sedan: true,
+          sway: false,
+          values: [
+            { kind: "official", text: "極致省油：官方平均 25.3 km/L。" },
+            { kind: "review", text: "高里程養車成本極低。" },
+            { kind: "review", text: "TNGA 低重心底盤，穩定度明顯勝過 CC。" },
+            { kind: "review", text: "Toyota 妥善率、後勤網與高殘值。" }
+          ],
+          costs: [
+            { kind: "review", text: "後座壓迫感重：車矮、橫向偏窄、後門開角小。" },
+            { kind: "review", text: "內裝收納設計偏弱；底盤低，容易刮前保桿。" },
+            { kind: "review", text: "原廠車美仕車機評價不佳（車主口碑）。" }
+          ]
+        },
+        {
+          id: "hrv",
+          name: "Honda HR-V e:HEV",
+          price: "1.5 油電 S 版，89.9 萬",
+          camp: "camp2",
+          campLabel: "當下好坐",
+          tax20: false,
+          sedan: false,
+          sway: false,
+          values: [
+            { kind: "review", text: "市區電驅加速輕快，體感接近電動車。" },
+            { kind: "official", text: "官方平均油耗 23.5 km/L。" },
+            { kind: "review", text: "高速實測反而優於 CC 油電：U-CAR 實測高速 25.62 vs 19.94 km/L；官方高速 22.11 vs 20.38 km/L。" },
+            { kind: "review", text: "試駕體感底盤比 CC 穩、過彎側傾抑制較好。後懸吊結構與 CC 同為扭力樑。" },
+            { kind: "review", text: "Ultra Seat 後座全打平與載物靈活度最強。" }
+          ],
+          costs: [
+            { kind: "review", text: "車身與行李廂較小，長途載物不如 CC。" },
+            { kind: "official", text: "市區油耗不如 CC 油電亮眼：官方市區 26.18 vs 32.02 km/L。" },
+            { kind: "official", text: "89.9 萬入門 S 版配備偏精簡，缺盲點偵測、雙區恆溫、雨滴感應雨刷、無線充電、電動駕駛座等。" },
+            { kind: "review", text: "爬坡時引擎拉轉聲明顯。" }
+          ]
+        },
+        {
+          id: "mufasa",
+          name: "Hyundai Mufasa",
+          price: "2.0 GLB，89.9 萬",
+          camp: "camp3",
+          campLabel: "機械結構",
+          tax20: true,
+          sedan: false,
+          sway: false,
+          values: [
+            { kind: "official", text: "同價位罕見的後多連桿獨立懸吊，濾震與穩定度結構勝過扭力樑。" },
+            { kind: "official", text: "2.0L 自然進氣＋傳統 6AT，避開 CVT。" },
+            { kind: "review", text: "寬敞的休旅空間與新穎座艙配備。" }
+          ],
+          costs: [
+            { kind: "official", text: "2.0L 稅金高：年繳 17,410 元，比 1.8L 以下每年多 5,490 元，10 年多繳約 5.5 萬元。" },
+            { kind: "official", text: "油耗偏差：官方平均 14.8 km/L。" },
+            { kind: "review", text: "品牌維修據點密度與 10 年二手殘值弱於日系雙雄（市場觀察）。" }
+          ]
+        },
+        {
+          id: "mazda",
+          name: "Mazda 3 / CX-30",
+          price: "2.0 20S Ace Edition，88.8 萬起",
+          camp: "camp3",
+          campLabel: "機械結構",
+          tax20: true,
+          sedan: false,
+          sway: false,
+          values: [
+            { kind: "review", text: "全名單公認最強的隔音、底盤紮實度與內裝質感（日本原裝進口）。" },
+            { kind: "official", text: "成熟的 2.0L 自然進氣＋傳統 6AT，無 CVT、無渦輪。" }
+          ],
+          costs: [
+            { kind: "review", text: "後座與行李廂空間極小，全家滿載或裝汽座很勉強。" },
+            { kind: "official", text: "2.0L 稅金高，10 年多繳約 5.5 萬元。" },
+            { kind: "review", text: "二手折舊率明顯較高（市場觀察）。" }
+          ]
+        }
+      ];
+
+      var filterTax = document.getElementById("filter-tax");
+      var filterAccess = document.getElementById("filter-access");
+      var filterSway = document.getElementById("filter-sway");
+      var resetBtn = document.getElementById("reset-filters");
+      var tableBody = document.getElementById("compare-table-body");
+      var cardsRoot = document.getElementById("compare-cards");
+      var resultTitle = document.getElementById("result-title");
+      var matchList = document.getElementById("match-list");
+      var emptyNote = document.getElementById("empty-note");
+
+      function tagHtml(kind) {
+        if (kind === "official") return '<span class="tag tag-official">官方數據</span> ';
+        return '<span class="tag tag-review">口碑／試駕觀察</span> ';
+      }
+
+      function pointsHtml(items) {
+        return items.map(function (item) {
+          return "<li>" + tagHtml(item.kind) + item.text + "</li>";
+        }).join("");
+      }
+
+      function render() {
+        tableBody.innerHTML = cars.map(function (car) {
+          return (
+            '<tr data-car="' + car.id + '">' +
+              '<td class="car-name">' + car.name + '<span class="price">' + car.price + "</span></td>" +
+              '<td><span class="tag tag-' + car.camp + '">' + car.campLabel + "</span></td>" +
+              '<td class="col-value"><ul>' + pointsHtml(car.values) + "</ul></td>" +
+              '<td class="col-cost"><ul>' + pointsHtml(car.costs) + "</ul></td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        cardsRoot.innerHTML = cars.map(function (car) {
+          return (
+            '<article class="car-card ' + car.camp + '" data-car="' + car.id + '">' +
+              '<div class="card-top">' +
+                '<span class="tag tag-' + car.camp + '">' + car.campLabel + "</span>" +
+              "</div>" +
+              "<h3>" + car.name + "</h3>" +
+              '<p class="price">' + car.price + "</p>" +
+              '<div class="block value"><h4>價值（買到什麼）</h4><ul>' + pointsHtml(car.values) + "</ul></div>" +
+              '<div class="block cost"><h4>代價（吞下什麼）</h4><ul>' + pointsHtml(car.costs) + "</ul></div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function matches(car) {
+        if (filterTax.checked && car.tax20) return false;
+        if (filterAccess.checked && car.sedan) return false;
+        if (filterSway.checked && car.sway) return false;
+        return true;
+      }
+
+      function applyFilters() {
+        var active = filterTax.checked || filterAccess.checked || filterSway.checked;
+        var kept = cars.filter(matches);
+
+        cars.forEach(function (car) {
+          var ok = matches(car);
+          document.querySelectorAll('[data-car="' + car.id + '"]').forEach(function (node) {
+            node.classList.toggle("is-match", active && ok);
+            node.classList.toggle("is-dimmed", active && !ok);
+            var flag = node.querySelector(".exclude-flag");
+            if (active && !ok) {
+              if (!flag) {
+                flag = document.createElement("p");
+                flag.className = "exclude-flag";
+                flag.textContent = "不符合目前條件";
+                if (node.tagName === "TR") {
+                  node.querySelector(".car-name").appendChild(flag);
+                } else {
+                  node.insertBefore(flag, node.querySelector("h3").nextSibling);
+                }
+              }
+            } else if (flag) {
+              flag.remove();
+            }
+          });
+        });
+
+        matchList.innerHTML = kept.map(function (car) {
+          return "<li>" + car.name + "</li>";
+        }).join("");
+
+        if (!active) {
+          resultTitle.textContent = "目前 7 款都還在名單上";
+          emptyNote.hidden = true;
+        } else if (kept.length === 0) {
+          resultTitle.textContent = "目前沒有完全符合的車款";
+          emptyNote.hidden = false;
+        } else {
+          resultTitle.textContent = "符合條件：" + kept.length + " 款";
+          emptyNote.hidden = true;
+        }
+      }
+
+      function resetFilters() {
+        filterTax.checked = false;
+        filterAccess.checked = false;
+        filterSway.checked = false;
+        applyFilters();
+      }
+
+      render();
+      applyFilters();
+
+      filterTax.addEventListener("change", applyFilters);
+      filterAccess.addEventListener("change", applyFilters);
+      filterSway.addEventListener("change", applyFilters);
+      resetBtn.addEventListener("click", resetFilters);
+    })();
+  </script>
+</body>
+</html>
